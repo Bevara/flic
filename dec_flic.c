@@ -186,7 +186,10 @@ static void flicdec_finalize(GF_Filter *filter)
 static const GF_FilterCapability FlicDecCaps[] = {
 	CAP_UINT(GF_CAPS_INPUT, GF_PROP_PID_STREAM_TYPE, GF_STREAM_FILE),
 	CAP_STRING(GF_CAPS_INPUT, GF_PROP_PID_FILE_EXT, "fli|flc|flx"),
-	CAP_STRING(GF_CAPS_INPUT, GF_PROP_PID_MIME, "video/fli|video/x-fli|video/flc|video/x-flc|video/x-flic"),
+	/* the last one is registered for another format with the extension .flx:
+	 * web servers send it for these files too, and it then counts more than
+	 * the extension */
+	CAP_STRING(GF_CAPS_INPUT, GF_PROP_PID_MIME, "video/fli|video/x-fli|video/flc|video/x-flc|video/x-flic|text/vnd.fmi.flexstor"),
 	CAP_UINT(GF_CAPS_OUTPUT, GF_PROP_PID_STREAM_TYPE, GF_STREAM_VISUAL),
 	CAP_UINT(GF_CAPS_OUTPUT, GF_PROP_PID_CODECID, GF_CODECID_RAW),
 };

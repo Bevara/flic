@@ -1,6 +1,6 @@
 {
     "name": "flic",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Autodesk Animator FLI and FLC decoder",
     "filters": [
         "flicdec"
