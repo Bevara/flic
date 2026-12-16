@@ -1,0 +1,55 @@
+{
+    "name": "flic",
+    "version": "1.0.0",
+    "description": "Autodesk Animator FLI and FLC decoder",
+    "filters": [
+        "flicdec"
+    ],
+    "help": "This filter decodes Autodesk Animator files (FLI, FLC and FLX) to RGB, in 256 colours or with 15, 16 or 24 bits per pixel.",
+    "support": [
+        "video"
+    ],
+    "sources": "https://github.com/Bevara/flic",
+    "filter_source": {
+        "flicdec": "dec_flic.c"
+    },
+    "Format": [
+        "FLI",
+        "FLC",
+        "FLX"
+    ],
+    "extension": {
+        "fli": "video",
+        "flc": "video",
+        "flx": "video"
+    },
+    "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8",
+        "mm_solver_1.0.9"
+    ],
+    "runtime": {
+        "flicdec": {
+            "outputs": [
+                {
+                    "property": "GF_PROP_PID_PIXFMT",
+                    "format": [
+                        "GF_PIXEL_RGB"
+                    ]
+                }
+            ]
+        }
+    },
+    "patents": {
+        "status": "expired",
+        "note": "file format of Autodesk Animator (1989) and Animator Pro (1991)",
+        "checked": "2026-12-16"
+    }
+}
